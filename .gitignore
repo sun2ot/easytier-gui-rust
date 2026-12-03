@@ -1,0 +1,10 @@
+/target/
+/tools/
+/artifacts/
+/dist/
+/assets/package/
+/assets/*.tgz
+*.log
+*.pdb
+.DS_Store
+Thumbs.db

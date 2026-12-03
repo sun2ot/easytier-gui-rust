@@ -1,0 +1,45 @@
+[package]
+name = "easytier-gui-native"
+version = "2.7.1"
+edition = "2024"
+rust-version = "1.95"
+description = "Native Rust recreation of the EasyTier desktop GUI"
+license = "LGPL-3.0-or-later"
+default-run = "easytier-gui-native"
+
+[dependencies]
+anyhow = "1"
+async-trait = "0.1"
+atomic-write-file = "0.3"
+eframe = { version = "0.29.1", default-features = false, features = ["default_fonts", "glow", "x11", "wayland", "persistence"] }
+easytier = { path = "upstream/easytier" }
+easytier-core = { path = "upstream/easytier-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+tokio = { version = "1", features = ["full"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+url = "2"
+rfd = "0.15"
+image = { version = "0.25", default-features = false, features = ["png", "ico"] }
+tray-icon = "0.21"
+tracing = "0.1"
+network-interface = "2.0"
+raw-window-handle = "0.6"
+qrcode = { version = "0.14", default-features = false }
+base64 = "0.22"
+x25519-dalek = { version = "2", features = ["static_secrets", "getrandom"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging", "Win32_Security", "Win32_System_Threading", "Win32_System_Registry"] }
+
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+[profile.dev]
+debug = 0
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
